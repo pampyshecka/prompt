@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f6f5f1" />
+  <title>Тихий — магазин вещей на каждый день</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    :root{font-family:'DM Sans',sans-serif;color:#20221f;background:#f6f5f1;font-synthesis:none;text-rendering:optimizeLegibility}*{box-sizing:border-box}body{margin:0}button,input{font:inherit}button{cursor:pointer}.page{max-width:1280px;margin:auto;padding:0 40px}.topbar{height:80px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e6e4dd}.brand{border:0;background:none;font:800 24px Manrope,sans-serif;letter-spacing:-1.3px}.brand span{color:#71816a}.nav{display:flex;gap:32px;align-items:center}.nav button,.account-link{border:0;background:none;color:#565951;font-size:14px}.nav button:hover,.account-link:hover{color:#222}.right-nav{display:flex;align-items:center;gap:14px}.icon-btn{position:relative;background:#fff;border:1px solid #e9e7e0;border-radius:50%;width:42px;height:42px;font-size:18px}.count{position:absolute;right:-4px;top:-5px;background:#71816a;color:white;font-size:10px;border-radius:50%;width:18px;height:18px;display:grid;place-items:center}.hero{padding:68px 0 48px;display:grid;grid-template-columns:1.04fr .96fr;gap:48px;align-items:center}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.8px;color:#71816a;font-weight:700}.hero h1{font:700 clamp(38px,5vw,62px)/1.08 Manrope,sans-serif;letter-spacing:-2.7px;margin:17px 0 20px;max-width:550px}.hero p{color:#73766e;font-size:16px;line-height:1.7;max-width:430px;margin:0 0 28px}.primary{background:#71816a;color:white;border:0;border-radius:9px;padding:14px 21px;font-weight:600;transition:.2s}.primary:hover{background:#5e6f56;transform:translateY(-1px)}.hero-photo{height:370px;border-radius:18px;overflow:hidden;position:relative;background:#d9d7cb}.hero-photo img{width:100%;height:100%;object-fit:cover}.hero-note{position:absolute;bottom:18px;left:18px;padding:11px 15px;border-radius:10px;background:#fffdf6e8;font-size:13px;font-weight:600}.section-head{display:flex;align-items:end;justify-content:space-between;margin:16px 0 22px}.section-head h2{font:700 27px Manrope,sans-serif;letter-spacing:-.8px;margin:0}.section-head p{margin:7px 0 0;color:#85877f;font-size:13px}.filters{display:flex;gap:7px}.filter{border:1px solid #e7e5df;background:transparent;padding:9px 14px;border-radius:30px;font-size:12px;color:#666960}.filter.active{background:#20221f;color:white;border-color:#20221f}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;margin-bottom:90px}.card{background:#fff;border-radius:14px;overflow:hidden;transition:.2s}.card:hover{transform:translateY(-3px);box-shadow:0 12px 30px #26251d0d}.product-img{height:238px;background:#eeede7;position:relative}.product-img img{width:100%;height:100%;object-fit:cover}.stock-tag{position:absolute;top:13px;left:13px;background:#fffdf2e8;border-radius:30px;padding:6px 10px;font-size:10px}.card-body{padding:18px}.card-title{font:700 17px Manrope,sans-serif;margin:0 0 7px}.description{height:36px;font-size:12px;line-height:1.5;color:#85877f;margin:0 0 18px}.card-bottom{display:flex;align-items:center;justify-content:space-between}.price{font-weight:700;font-size:16px}.add{border:0;border-radius:7px;background:#edf0ea;padding:9px 13px;color:#465442;font-weight:600;font-size:12px}.add:hover{background:#dce4d8}.footer{border-top:1px solid #e6e4dd;padding:24px 0 34px;color:#9a9b94;font-size:12px;display:flex;justify-content:space-between}.overlay{position:fixed;inset:0;background:#181a17a3;display:flex;justify-content:flex-end;z-index:5}.drawer{background:#fdfcf8;width:min(440px,100%);height:100%;padding:26px;overflow:auto;box-shadow:-12px 0 40px #0001}.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}.drawer-head h2{font:700 23px Manrope,sans-serif;margin:0}.close{border:0;background:#eeede7;width:36px;height:36px;border-radius:50%;font-size:20px}.cart-line{display:grid;grid-template-columns:66px 1fr auto;gap:13px;padding:15px 0;border-bottom:1px solid #eceae3;align-items:center}.cart-line img{width:66px;height:66px;object-fit:cover;border-radius:9px}.cart-line strong{font-size:13px}.cart-line small{display:block;color:#888;font-size:12px;margin-top:5px}.qty{display:flex;align-items:center;gap:9px;margin-top:8px}.qty button{border:1px solid #e7e5de;background:white;border-radius:5px;width:24px;height:24px}.remove{border:0;background:none;color:#a6a59d;font-size:12px}.total-row{display:flex;justify-content:space-between;font-weight:700;padding:22px 0 15px}.wide{width:100%}.empty{padding:50px 5px;text-align:center;color:#8a8b84;line-height:1.6}.modal-wrap{position:fixed;inset:0;background:#181a17a3;display:grid;place-items:center;z-index:8;padding:18px}.modal{width:min(430px,100%);background:#fdfcf8;padding:29px;border-radius:16px;position:relative}.modal h2{font:700 25px Manrope,sans-serif;margin:0 0 8px}.modal-sub{color:#898a83;font-size:13px;margin:0 0 21px;line-height:1.5}.field{display:block;margin:13px 0}.field span{display:block;font-size:12px;color:#696b64;margin-bottom:7px}.field input{width:100%;padding:12px 13px;border:1px solid #e4e2db;border-radius:8px;background:white;outline:none}.field input:focus{border-color:#71816a}.modal-close{position:absolute;right:20px;top:20px}.switch{border:0;background:none;color:#687b60;padding:13px 0 0;font-size:12px}.error{background:#fff0ed;color:#9b4432;padding:10px 12px;border-radius:8px;font-size:12px;margin-bottom:12px}.account-card{padding:17px;background:#f1f0e9;border-radius:10px;margin:15px 0}.account-card strong{display:block;margin-bottom:4px}.account-card span{font-size:12px;color:#777}.order{border:1px solid #eae8e1;border-radius:10px;padding:14px;margin:12px 0}.order-top{display:flex;justify-content:space-between;font-size:13px;font-weight:600}.order small{color:#888;font-size:11px}.order-items{font-size:12px;color:#72746d;line-height:1.7;margin-top:10px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#20221f;color:white;padding:12px 18px;border-radius:9px;z-index:10;font-size:13px;box-shadow:0 8px 20px #0002}.loading{padding:80px 0;text-align:center;color:#898a83}.mobile-menu{display:none}
+    @media(max-width:850px){.page{padding:0 22px}.nav{gap:14px}.hero{gap:25px;padding-top:45px}.hero-photo{height:300px}.grid{grid-template-columns:repeat(2,1fr);gap:16px}.product-img{height:210px}}
+    @media(max-width:600px){.page{padding:0 16px}.topbar{height:66px}.nav{display:none}.mobile-menu{display:block}.right-nav{gap:8px}.account-link{font-size:12px}.brand{font-size:21px}.hero{display:flex;flex-direction:column;align-items:stretch;padding:38px 0 32px;gap:25px}.hero h1{font-size:42px;letter-spacing:-1.8px;margin:12px 0}.hero p{font-size:14px}.hero-photo{height:250px}.section-head{align-items:flex-start;gap:14px;flex-direction:column}.section-head h2{font-size:24px}.filters{flex-wrap:wrap}.filter{padding:8px 12px}.grid{grid-template-columns:1fr 1fr;gap:11px;margin-bottom:60px}.product-img{height:155px}.card-body{padding:12px}.card-title{font-size:14px}.description{height:51px;font-size:11px;margin-bottom:11px}.price{font-size:14px}.add{padding:8px;font-size:11px}.stock-tag{top:8px;left:8px;font-size:9px}.footer{gap:8px;flex-direction:column}}
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+    const API = 'http://localhost:4000/api';
+    const { useEffect, useMemo, useState } = React;
+    const money = (value) => new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB', maximumFractionDigits: 0 }).format(Number(value));
+
+    function App() {
+      const [products, setProducts] = useState([]);
+      const [cart, setCart] = useState(() => JSON.parse(localStorage.getItem('quiet-cart') || '[]'));
+      const [token, setToken] = useState(() => localStorage.getItem('quiet-token') || '');
+      const [user, setUser] = useState(() => JSON.parse(localStorage.getItem('quiet-user') || 'null'));
+      const [orders, setOrders] = useState([]);
+      const [loading, setLoading] = useState(true);
+      const [panel, setPanel] = useState('');
+      const [authMode, setAuthMode] = useState('login');
+      const [form, setForm] = useState({ name: '', email: '', password: '' });
+      const [error, setError] = useState('');
+      const [toast, setToast] = useState('');
+      const [filter, setFilter] = useState('Все');
+      const [busy, setBusy] = useState(false);
+      const categories = ['Все', 'Техника', 'Для дома'];
+
+      useEffect(() => {
+        fetch(`${API}/products`).then((response) => response.json()).then(setProducts)
+          .catch(() => setError('Не удалось подключиться к магазину. Проверьте, запущен ли сервер.'))
+          .finally(() => setLoading(false));
+      }, []);
+      useEffect(() => localStorage.setItem('quiet-cart', JSON.stringify(cart)), [cart]);
+      useEffect(() => {
+        if (!token) return;
+        localStorage.setItem('quiet-token', token);
+        fetch(`${API}/me`, { headers: { Authorization: `Bearer ${token}` } })
+          .then(async (response) => {
+            if (!response.ok) throw new Error();
+            const profile = await response.json();
+            setUser(profile);
+            localStorage.setItem('quiet-user', JSON.stringify(profile));
+          })
+          .catch(() => logout(false));
+      }, [token]);
+
+      const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+      const total = cart.reduce((sum, item) => sum + Number(item.price) * item.quantity, 0);
+      const visibleProducts = useMemo(() => products.filter((product) => {
+        if (filter === 'Техника') return /науш|часы|колонка/i.test(product.name);
+        if (filter === 'Для дома') return /рюкзак|лампа|кружка/i.test(product.name);
+        return true;
+      }), [products, filter]);
+
+      function notify(message) {
+        setToast(message);
+        setTimeout(() => setToast(''), 2400);
+      }
+      function logout(showMessage = true) {
+        setToken(''); setUser(null); setOrders([]);
+        localStorage.removeItem('quiet-token'); localStorage.removeItem('quiet-user');
+        if (showMessage) notify('Вы вышли из аккаунта');
+      }
+      function addToCart(product) {
+        setCart((current) => {
+          const found = current.find((item) => item.id === product.id);
+          if (found && found.quantity >= product.stock) { notify('Больше товаров нет на складе'); return current; }
+          notify('Добавлено в корзину');
+          return found ? current.map((item) => item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item) : [...current, { ...product, quantity: 1 }];
+        });
+      }
+      function changeQuantity(productId, amount) {
+        setCart((current) => current.map((item) => item.id === productId ? { ...item, quantity: Math.min(item.stock, item.quantity + amount) } : item).filter((item) => item.quantity > 0));
+      }
+      async function submitAuth(event) {
+        event.preventDefault(); setError(''); setBusy(true);
+        try {
+          const response = await fetch(`${API}/auth/${authMode === 'login' ? 'login' : 'register'}`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(form)
+          });
+          const data = await response.json();
+          if (!response.ok) throw new Error(data.error || 'Не удалось войти.');
+          setToken(data.token); setUser(data.user); localStorage.setItem('quiet-token', data.token); localStorage.setItem('quiet-user', JSON.stringify(data.user));
+          setPanel('account'); setForm({ name: '', email: '', password: '' }); notify(authMode === 'login' ? 'С возвращением!' : 'Аккаунт создан');
+        } catch (requestError) { setError(requestError.message); }
+        finally { setBusy(false); }
+      }
+      async function openAccount() {
+        setError('');
+        if (!token) { setAuthMode('login'); setPanel('auth'); return; }
+        setPanel('account');
+        try {
+          const response = await fetch(`${API}/orders`, { headers: { Authorization: `Bearer ${token}` } });
+          if (response.status === 401) { logout(false); setPanel('auth'); return; }
+          setOrders(await response.json());
+        } catch { setError('Не удалось загрузить заказы.'); }
+      }
+      async function checkout() {
+        if (!token) { setPanel('cart'); setAuthMode('login'); setError('Войдите или зарегистрируйтесь, чтобы оформить заказ.'); return; }
+        if (!cart.length) return;
+        setBusy(true);
+        try {
+          const response = await fetch(`${API}/orders`, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify({ items: cart.map((item) => ({ productId: item.id, quantity: item.quantity })) }) });
+          const data = await response.json();
+          if (!response.ok) throw new Error(data.error || 'Не удалось оформить заказ.');
+          setCart([]); setPanel(''); notify(`Заказ №${data.id} оформлен`);
+          fetch(`${API}/products`).then((r) => r.json()).then(setProducts);
+        } catch (requestError) { notify(requestError.message); }
+        finally { setBusy(false); }
+      }
+
+      return <>
+        <div className="page">
+          <header className="topbar">
+            <button className="brand" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>тихий<span>.</span></button>
+            <nav className="nav"><button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>Главная</button><button onClick={() => document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' })}>Каталог</button><button onClick={() => setPanel('about')}>О магазине</button></nav>
+            <div className="right-nav"><button className="account-link" onClick={openAccount}>{user ? `Привет, ${user.name.split(' ')[0]}` : 'Войти'}</button><button className="icon-btn" onClick={() => setPanel('cart')} aria-label="Корзина">⌑{cartCount > 0 && <span className="count">{cartCount}</span>}</button></div>
+          </header>
+          <section className="hero">
+            <div><div className="eyebrow">Меньше вещей — больше смысла</div><h1>Хорошие вещи для обычных дней</h1><p>Собрали простые и красивые предметы, которые радуют каждый день и служат долго.</p><button className="primary" onClick={() => document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' })}>Смотреть каталог <span>→</span></button></div>
+            <div className="hero-photo"><img src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=1200&q=85" alt="Светлый интерьер с предметами для дома"/><div className="hero-note">Подборка недели · 6 вещей</div></div>
+          </section>
+          <section id="catalog">
+            <div className="section-head"><div><h2>Вещи, которые пригодятся</h2><p>Удобные мелочи для дома, прогулок и работы</p></div><div className="filters">{categories.map((category) => <button key={category} className={`filter ${filter === category ? 'active' : ''}`} onClick={() => setFilter(category)}>{category}</button>)}</div></div>
+            {loading ? <div className="loading">Загружаем товары…</div> : error && !products.length ? <div className="loading">{error}</div> : <div className="grid">{visibleProducts.map((product) => <article className="card" key={product.id}><div className="product-img"><img src={product.image_url} alt={product.name}/><span className="stock-tag">{product.stock ? 'В наличии' : 'Нет в наличии'}</span></div><div className="card-body"><h3 className="card-title">{product.name}</h3><p className="description">{product.description}</p><div className="card-bottom"><span className="price">{money(product.price)}</span><button className="add" disabled={!product.stock} onClick={() => addToCart(product)}>{product.stock ? 'В корзину +' : 'Нет в наличии'}</button></div></div></article>)}</div>}
+          </section>
+          <footer className="footer"><span>© 2026 тихий. Небольшой магазин хороших вещей.</span><span>Напишите нам: hello@tihiy.store</span></footer>
+        </div>
+
+        {panel === 'cart' && <div className="overlay" onMouseDown={(event) => event.target === event.currentTarget && setPanel('')}><aside className="drawer"><div className="drawer-head"><h2>Корзина · {cartCount}</h2><button className="close" onClick={() => setPanel('')}>×</button></div>{cart.length ? <>{cart.map((item) => <div className="cart-line" key={item.id}><img src={item.image_url} alt=""/><div><strong>{item.name}</strong><small>{money(item.price)} за штуку</small><div className="qty"><button onClick={() => changeQuantity(item.id, -1)}>−</button><span>{item.quantity}</span><button onClick={() => changeQuantity(item.id, 1)}>+</button></div></div><button className="remove" onClick={() => setCart((current) => current.filter((entry) => entry.id !== item.id))}>Удалить</button></div>)}<div className="total-row"><span>Итого</span><span>{money(total)}</span></div>{!token && <p className="modal-sub">Для оформления заказа понадобится аккаунт.</p>}<button className="primary wide" disabled={busy} onClick={checkout}>{busy ? 'Оформляем…' : 'Оформить заказ'}</button>{error && <div className="error" style={{marginTop:12}}>{error}</div>}</> : <div className="empty">В корзине пока пусто.<br/>Добавьте что-нибудь хорошее из каталога.</div>}</aside></div>}
+
+        {panel === 'auth' && <div className="modal-wrap" onMouseDown={(event) => event.target === event.currentTarget && setPanel('')}><div className="modal"><button className="close modal-close" onClick={() => setPanel('')}>×</button><h2>{authMode === 'login' ? 'С возвращением' : 'Создать аккаунт'}</h2><p className="modal-sub">{authMode === 'login' ? 'Войдите, чтобы посмотреть свои заказы.' : 'Регистрация займёт всего минуту.'}</p>{error && <div className="error">{error}</div>}<form onSubmit={submitAuth}>{authMode === 'register' && <label className="field"><span>Ваше имя</span><input required minLength="2" maxLength="100" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Например, Анна"/></label>}<label className="field"><span>Email</span><input required type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="you@example.com"/></label><label className="field"><span>Пароль</span><input required type="password" minLength="8" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} placeholder="Не менее 8 символов"/></label><button className="primary wide" disabled={busy}>{busy ? 'Подождите…' : authMode === 'login' ? 'Войти' : 'Зарегистрироваться'}</button></form><button className="switch" onClick={() => {setError('');setAuthMode(authMode === 'login' ? 'register' : 'login')}}>{authMode === 'login' ? 'Нет аккаунта? Создать' : 'Уже есть аккаунт? Войти'}</button></div></div>}
+
+        {panel === 'account' && <div className="modal-wrap" onMouseDown={(event) => event.target === event.currentTarget && setPanel('')}><div className="modal"><button className="close modal-close" onClick={() => setPanel('')}>×</button><h2>Личный кабинет</h2><p className="modal-sub">Ваш профиль и история покупок</p><div className="account-card"><strong>{user?.name}</strong><span>{user?.email}</span></div><h3 style={{font:'700 16px Manrope,sans-serif',margin:'20px 0 8px'}}>Мои заказы</h3>{orders.length ? orders.map((order) => <div className="order" key={order.id}><div className="order-top"><span>Заказ №{order.id}</span><span>{money(order.total)}</span></div><small>{new Date(order.created_at).toLocaleDateString('ru-RU')} · {order.status}</small><div className="order-items">{order.items.map((item, index) => <div key={index}>{item.name} × {item.quantity}</div>)}</div></div>) : <div className="empty" style={{padding:24}}>Заказов пока нет — самое время выбрать что-нибудь для себя.</div>}{error && <div className="error">{error}</div>}<button className="switch" onClick={() => logout()}>Выйти из аккаунта</button></div></div>}
+
+        {panel === 'about' && <div className="modal-wrap" onMouseDown={(event) => event.target === event.currentTarget && setPanel('')}><div className="modal"><button className="close modal-close" onClick={() => setPanel('')}>×</button><h2>О магазине</h2><p className="modal-sub" style={{marginTop:15}}>«Тихий» — небольшой магазин простых вещей на каждый день. Мы выбираем функциональные предметы, спокойные формы и материалы, которые приятно использовать. Заказ можно оформить после регистрации, а историю покупок вы найдёте в личном кабинете.</p><button className="primary" onClick={() => setPanel('')}>Понятно</button></div></div>}
+        {toast && <div className="toast">{toast}</div>}
+      </>;
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>
